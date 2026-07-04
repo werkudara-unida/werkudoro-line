@@ -1,0 +1,51 @@
+# Cargo workspace — managed from the repo root.
+# Members: station (binary), protocol (lib, shared wire format),
+# werk-track (lib, track model used by sims), webots controller (binary).
+#
+# Quick start: `cargo build --workspace`, `cargo test --workspace`.
+
+[workspace]
+resolver = "2"
+members = [
+    "station",
+    "protocol",
+    "werk-track",
+    "sim/webots/controller",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/<owner>/werkudoro-line"
+authors = ["Werkudoro contributors"]
+rust-version = "1.75"
+
+# Shared dependency versions (so we never accidentally depend on two serde
+# versions across crates). Reference with `serde.workspace = true` in a
+# member's [dependencies].
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["full"] }
+bytes = "1"
+axum = { version = "0.7", features = ["ws"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+clap = { version = "4", features = ["derive"] }
+plotly = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Faster dev builds — we mostly iterate on code, not perf.
+[profile.dev]
+opt-level = 1
+debug = 1

@@ -1,0 +1,25 @@
+# Markdownlint config — https://github.com/DavidAnson/markdownlint#configuration
+# Project style: clear, beginner-friendly docs. We relax a couple of rules
+# that clash with MkDocs Material and inline tables in ADRs.
+
+default: true
+
+# Allow long lines (we wrap prose at 80-ish by convention, not by hard limit).
+MD013:
+  line_length: 120
+  headings: false
+  code_blocks: false
+  tables: false
+
+# Allow inline HTML (used by Material macros / icons).
+MD033: false
+
+# Allow bare URLs (rendered fine by Material / GFM).
+MD034: false
+
+# First line in a file should be a top-level heading (true by default; we
+# keep all our docs starting with a single '#' title).
+MD041: true
+
+# Don't require heading increment strictly (we sometimes jump from # to ###).
+MD001: false

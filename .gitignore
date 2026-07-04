@@ -1,0 +1,45 @@
+# --- Rust ---
+/target
+**/*.rs.bk
+# We DO commit Cargo.lock: this workspace contains binary crates (station,
+# webots controller), so a locked dependency set improves reproducibility.
+# See docs/adr/0002-rust-station.md.
+
+# --- PlatformIO / firmware ---
+.pio/
+firmware/.pio/
+firmware/.vscode/
+firmware/CMakeFiles/
+firmware/compile_commands.json
+
+# --- Webots ---
+sim/webots/.webots*/
+*.cache
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Python (docs, scripts) — managed by uv ---
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.env
+
+# uv lock is committed (project mode); see pyproject.toml.
+!uv.lock
+
+# --- Logs / session artefacts ---
+station/logs/
+*.pcap
+*.csv.log
+!docs/**/*.csv
+
+# --- Build outputs from Justfile / scripts ---
+dist/
+site/

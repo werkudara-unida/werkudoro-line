@@ -1,0 +1,6 @@
+# Python deps managed by uv. Run `uv sync` after pulling.
+# See pyproject.toml for the canonical list.
+
+mkdocs-material>=9.5
+platformio>=6.1
+pre-commit>=3.7

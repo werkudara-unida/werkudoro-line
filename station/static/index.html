@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Werkudoro Station</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 1.5rem; background: #111; color: #eee; }
+    h1 { font-size: 1.5rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .panel { background: #1a1a1a; padding: 1rem; border-radius: 8px; }
+    label { display: block; margin: 0.4rem 0; }
+    input[type=range] { width: 100%; }
+    .status { font-family: ui-monospace, monospace; opacity: 0.7; }
+    button { background: #2a2a2a; color: #eee; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #3a3a3a; }
+  </style>
+</head>
+<body>
+  <h1>Werkudoro — Base Station</h1>
+  <p class="status" id="status">Connecting…</p>
+
+  <div class="row">
+    <div class="panel">
+      <h2>PID gains (pushed live to robot)</h2>
+      <label>Kp <input id="kp" type="range" min="0" max="2" step="0.001" value="0.4" /><span id="kpv">0.400</span></label>
+      <label>Ki <input id="ki" type="range" min="0" max="0.05" step="0.0001" value="0.0005" /><span id="kiv">0.0005</span></label>
+      <label>Kd <input id="kd" type="range" min="0" max="20" step="0.01" value="4" /><span id="kdv">4.000</span></label>
+      <label>base_speed <input id="bs" type="range" min="0" max="1" step="0.01" value="0.45" /><span id="bsv">0.45</span></label>
+      <label>max_turn <input id="mt" type="range" min="0" max="1" step="0.01" value="0.6" /><span id="mtv">0.60</span></label>
+      <button id="run"  >RUN </button>
+      <button id="halt" >HALT</button>
+    </div>
+
+    <div class="panel">
+      <div id="errPlot" style="height:240px"></div>
+      <div id="pwmPlot" style="height:240px"></div>
+    </div>
+  </div>
+
+<script>
+const wsHost = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+const ws = new WebSocket(wsHost);
+const statusEl = document.getElementById("status");
+const errTrace = { x: [], y: [], mode: "lines", name: "error", line: { color: "#ff9" } };
+const pwmTrace = { x: [], y: [], mode: "lines", name: "turn_cmd", line: { color: "#9ff" } };
+Plotly.newPlot("errPlot", [errTrace], { title: "Line error (sensor)", paper_bgcolor:"#1a1a1a", plot_bgcolor:"#222", font:{ color:"#eee" } });
+Plotly.newPlot("pwmPlot", [pwmTrace], { title: "Turn command (PID out)", paper_bgcolor:"#1a1a1a", plot_bgcolor:"#222", font:{ color:"#eee" } });
+let n_pts = 0;
+
+ws.onopen = () => { statusEl.textContent = "Connected. (telemetry streaming…)"; };
+ws.onclose = () => { statusEl.textContent = "Disconnected."; };
+ws.onmessage = (ev) => {
+  const t = JSON.parse(ev.data);
+  n_pts++;
+  Plotly.extendTraces("errPlot", { x: [[n_pts]], y: [[t.error]] }, [0], 300);
+  Plotly.extendTraces("pwmPlot", { x: [[n_pts]], y: [[t.turn_cmd]] }, [0], 300);
+};
+
+function bindRange(id, spanId, fmt) {
+  const r = document.getElementById(id), s = document.getElementById(spanId);
+  r.oninput = () => { s.textContent = fmt(parseFloat(r.value)); };
+}
+bindRange("kp", "kpv", v => v.toFixed(3));
+bindRange("ki", "kiv", v => v.toFixed(4));
+bindRange("kd", "kdv", v => v.toFixed(3));
+bindRange("bs", "bsv", v => v.toFixed(2));
+bindRange("mt", "mtv", v => v.toFixed(2));
+
+function sendConfig(run) {
+  const body = {
+    kp:         parseFloat(document.getElementById("kp").value),
+    ki:         parseFloat(document.getElementById("ki").value),
+    kd:         parseFloat(document.getElementById("kd").value),
+    base_speed: parseFloat(document.getElementById("bs").value),
+    max_turn:   parseFloat(document.getElementById("mt").value),
+    run,
+  };
+  fetch("/api/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => r.text())
+    .then(t => console.log("config response:", t))
+    .catch(e => console.warn("config err:", e));
+}
+document.getElementById("run").onclick  = () => sendConfig(true);
+document.getElementById("halt").onclick = () => sendConfig(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[package]
+name = "station"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Werkudoro base station: live tuning dashboard + telemetry logger."
+
+[[bin]]
+name = "station"
+path = "src/main.rs"
+
+[dependencies]
+protocol = { path = "../protocol" }
+werk-track = { path = "../werk-track" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+bytes = { workspace = true }
+axum = { workspace = true }
+tower-http = { workspace = true }
+clap = { workspace = true }
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["json"] }

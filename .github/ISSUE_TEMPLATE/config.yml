@@ -1,0 +1,9 @@
+---
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & discussion
+    url: https://github.com/<owner>/werkudoro-line/discussions
+    about: Ask anything that isn't a bug or feature request.
+  - name: Read the docs first
+    url: https://github.com/<owner>/werkudoro-line/tree/main/docs
+    about: Most "how do I…" questions are answered in the docs site.

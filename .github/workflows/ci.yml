@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel in-progress runs for the same PR/branch when new commits arrive.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # --- Rust workspace: check, test, clippy, fmt ---
+  rust:
+    name: Rust (build + test + clippy + fmt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-features -- -D warnings
+
+      - name: cargo test
+        run: cargo test --workspace --all-features
+
+  # --- Firmware: PlatformIO build + native unit tests ---
+  firmware:
+    name: Firmware (PlatformIO build + native tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Sync Python env
+        run: uv sync --frozen
+
+      - name: Build firmware (esp32s3 env)
+        run: uv run pio run -d firmware -e esp32s3
+
+      - name: Run native unit tests
+        run: uv run pio test -d firmware -e native
+
+  # --- Docs: build MkDocs site (no deploy yet) ---
+  docs:
+    name: Docs (mkdocs build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Sync Python env
+        run: uv sync --frozen
+
+      - name: Build docs
+        run: uv run mkdocs build -f docs/mkdocs.yml --strict
+
+  # --- Lint markdown files ---
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v15
+        with:
+          config: .markdownlint.yml
+          globs: |
+            **/*.md
+            !site/**

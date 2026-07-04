@@ -1,0 +1,46 @@
+name: Deploy docs
+
+# Build the MkDocs site and publish to GitHub Pages.
+# Docs: https://squidfunk.github.io/mkdocs-material/publishing-your-site/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Don't queue more than one deploy at a time.
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Sync Python env
+        run: uv sync --frozen
+
+      - name: Build site
+        run: uv run mkdocs build -f docs/mkdocs.yml --strict
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site

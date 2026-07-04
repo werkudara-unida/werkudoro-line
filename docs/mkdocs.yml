@@ -1,0 +1,112 @@
+site_name: Werkudoro-Line Docs
+site_description: Line tracer (line-following robot) — beginner-friendly docs.
+site_author: Werkudoro contributors
+repo_url: https://github.com/<owner>/werkudoro-line
+repo_name: <owner>/werkudoro-line
+docs_dir: .
+site_dir: ../site
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.instant
+    - navigation.expand
+    - navigation.indexes
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+nav:
+  - Home: index.md
+  - Getting started:
+    - Install toolchain: getting-started/install.md
+    - First build: getting-started/build.md
+    - Run the station: getting-started/station.md
+    - Run Wokwi sim: getting-started/wokwi.md
+    - Run Webots sim: getting-started/webots.md
+    - Read docs locally: getting-started/docs.md
+    - Troubleshooting: getting-started/troubleshooting.md
+  - Roadmap:
+    - Phases overview: roadmap/index.md
+    - Phase 0 — foundations: roadmap/phase-0.md
+    - Phase 1 — sim MVP: roadmap/phase-1.md
+    - Phase 2 — hardware bring-up: roadmap/phase-2.md
+    - Phase 3 — real-world tuning: roadmap/phase-3.md
+    - Phase 4 — contest-grade: roadmap/phase-4.md
+  - Architecture:
+    - Overview: architecture/index.md
+    - Firmware modules: architecture/firmware.md
+    - Station modules: architecture/station.md
+    - Protocol stack: architecture/protocol.md
+    - Robot FSM: architecture/fsm.md
+  - Hardware:
+    - Bill of materials (BOM): hardware/bom.md
+    - Wiring guide: hardware/wiring.md
+    - Bring-up checklist: hardware/bring-up.md
+    - Safety notes: hardware/safety.md
+  - Control:
+    - PID tuning guide: control/pid-tuning.md
+    - Track format: control/track-format.md
+    - Calibration: control/calibration.md
+  - Simulation:
+    - Overview: sim/index.md
+    - Wokwi guide: sim/wokwi.md
+    - Webots guide: sim/webots.md
+    - Sharing tracks: sim/shared-tracks.md
+  - Reference:
+    - Wire protocol: reference/protocol.md
+    - Config reference: reference/config.md
+    - Glossary: reference/glossary.md
+    - Conventions: reference/conventions.md
+  - Decisions (ADRs):
+    - Index: adr/index.md
+    - ADR-0001 — Hybrid ESP32 + Pi4: adr/0001-hybrid-esp32-pi4.md
+    - ADR-0002 — Rust station: adr/0002-rust-station.md
+    - ADR-0003 — Webots Rust controller: adr/0003-webots-rust-controller.md
+    - ADR-0004 — Robot FSM: adr/0004-fsm-design.md
+    - ADR-0005 — TB6612FNG driver: adr/0005-motor-driver-tb6612.md
+    - ADR-0006 — IR over camera MVP: adr/0006-ir-over-camera-mvp.md
+    - ADR-0007 — Noise model: adr/0007-noise-model.md
+    - Template: adr/_template.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji
+  - toc:
+      permalink: "#"
+  - attr_list
+  - md_in_html
+  - def_list
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/<owner>/werkudoro-line

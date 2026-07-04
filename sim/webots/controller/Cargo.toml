@@ -1,0 +1,25 @@
+[package]
+name = "werkudoro-webots-controller"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Rust controller for the Werkudoro robot inside Webots."
+
+[[bin]]
+name = "werkudoro-webots-controller"
+path = "src/main.rs"
+
+[dependencies]
+werk-track = { path = "../../../werk-track" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# NOTE: we do NOT bind to `webots-sys` yet. The first iteration of the
+# controller runs in a headless mode: it loads the track, renders an SVG, and
+# writes a telemetry CSV that mimics what the real robot would send. The
+# integration with the Webots C API happens in Phase 1+ (see ADR-0003).

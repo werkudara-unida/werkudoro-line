@@ -1,0 +1,28 @@
+{
+  "//": "Werkudoro Wokwi diagram. Open at https://wokwi.com/projects/new and import, OR use the Wokwi VS Code extension against firmware/platformio.ini env:wokwi. Phase 0: 5 LEDs as a stand-in for the IR sensor array debug indicators. Phase 1 will add the IR sensor array + TB6612 + motors.",
+  "version": 1,
+  "author": "werkudoro",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -60, "left": 120, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": -30, "left": 120, "attrs": { "color": "orange" } },
+    { "type": "wokwi-led", "id": "led3", "top": 0,   "left": 120, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led4", "top": 30,  "left": 120, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led5", "top": 60,  "left": 120, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    [ "esp:D2", "led1:A", "red",   [] ],
+    [ "esp:D3", "led2:A", "orange",[] ],
+    [ "esp:D4", "led3:A", "yellow",[] ],
+    [ "esp:D5", "led4:A", "green", [] ],
+    [ "esp:D6", "led5:A", "blue",  [] ],
+    [ "led1:C", "esp:GND1", "black", [] ],
+    [ "led2:C", "esp:GND1", "black", [] ],
+    [ "led3:C", "esp:GND1", "black", [] ],
+    [ "led4:C", "esp:GND1", "black", [] ],
+    [ "led5:C", "esp:GND1", "black", [] ]
+  ],
+  "dependencies": {},
+  "serialMonitor": { "display": "auto" }
+}
